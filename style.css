@@ -364,3 +364,42 @@ input[type=range] { width: 50%; accent-color: var(--neon); }
 .routine-edit .actions { margin-top: 8px; }
 .sheet-head { position: sticky; top: -14px; background: #1b1d1e; z-index: 1; padding: 4px 0; }
 .primary { background: var(--neon); color: #000; border: 0; border-radius: 12px; padding: 10px 26px; font-weight: 800; }
+
+/* ---------- exercise list editor ---------- */
+.routine-edit summary small { color: var(--muted); font-weight: 600; }
+.re-list { list-style: none; margin: 4px 0 10px; padding: 0; display: grid; gap: 8px; }
+.re-item { background: #232628; border: 1px solid #2f3335; border-radius: 12px; padding: 8px 10px; }
+.re-top { display: flex; align-items: center; gap: 6px; }
+.re-num { min-width: 24px; text-align: center; font-family: var(--display); font-size: 22px; color: var(--neon); }
+.re-item input[type=text], .re-item input[type=number] {
+  background: #0f1011; color: var(--text); border: 1px solid #333; border-radius: 9px;
+  height: 38px; padding: 0 9px; font-size: 16px; min-width: 0;
+}
+.re-name { flex: 1; font-weight: 700; }
+.re-btn { width: 38px; height: 38px; flex: none; border: 0; border-radius: 9px; background: #2c2f31; font-size: 17px; font-weight: 700; }
+.re-btn:disabled { opacity: .3; }
+.re-del { color: #ff7a7a; }
+.re-fields { display: flex; flex-wrap: wrap; align-items: center; gap: 6px 14px; margin-top: 6px; padding-left: 30px; }
+.re-f { display: flex; align-items: center; gap: 6px; font-size: 13px; color: var(--muted); font-weight: 600; }
+.re-pair { display: inline-flex; align-items: center; gap: 4px; }
+.re-f input[type=number] { width: 64px; text-align: center; }
+.re-f select { max-width: none; font-size: 16px; }
+.re-chk input { width: 22px; height: 22px; accent-color: var(--neon); }
+.re-parts { flex: 1 1 260px; }
+.re-parts input { flex: 1; }
+.re-voice { font-size: 12px; color: #9aa0a3; border: 1px solid #3a3e41; border-radius: 999px; padding: 2px 8px; }
+.re-voice.rec { color: var(--neon); border-color: rgba(57, 255, 20, .35); }
+.re-text { margin-top: 10px; }
+.re-text summary { font-size: 14px; color: var(--muted); }
+.routine-edit textarea { font-size: 16px; }
+@media (max-width: 520px) { .re-fields { padding-left: 0; } }
+.re-name, .re-parts input { width: 60px; }
+.re-f input[type=number] { width: 70px; padding: 0 4px; }
+.routine-edit { overflow-x: hidden; }
+@media (max-width: 520px) {
+  .re-item { padding: 8px; }
+  .re-top { gap: 4px; }
+  .re-btn { width: 34px; }
+  .re-num { min-width: 18px; }
+  .re-parts { flex-basis: 100%; }
+}

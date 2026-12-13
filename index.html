@@ -147,11 +147,19 @@
         </div>
       </div>
       <p id="summary" class="summary"></p>
-      <details class="routine-edit">
-        <summary>Edit exercise list</summary>
-        <p class="hint">One exercise per line: <code>length | position | exercise</code>. The length is in work periods (<code>1</code>, <code>2</code>) or in seconds (<code>40s</code>). Optional last column: <code>contract 6, relax 4, extend 30</code> splits the exercise into repeating timed parts with their own cues, <code>switch</code> says "Switch!" halfway, <code>stretch at 30</code> says "Stretch!" 30 s in, and <code>rest before 10</code> sets the rest before that exercise. Exercises from your PT list have a recorded voice. New or renamed ones are read by the iPhone voice.</p>
-        <textarea id="f-routine" rows="10" spellcheck="false" autocapitalize="off" autocomplete="off"></textarea>
-        <div class="actions"><button id="btnRoutineDefault" class="text-btn" type="button">Reset to PT list</button></div>
+      <details class="routine-edit" id="routineEdit">
+        <summary>Edit exercise list <small id="reCount"></small></summary>
+        <p class="hint">Change any field, reorder with ↑ ↓, remove with ✕. <b>min</b> = Work periods (1 = 1 min with Work 60 s). <b>Rest before</b> blank = automatic. <b>Parts / cue</b>: <code>contract 6, relax 4, extend 30</code> repeats timed parts with their own cues, <code>stretch at 30</code> says "Stretch!" 30 s in. Nothing changes until you tap <b>Save</b>.</p>
+        <ol id="reList" class="re-list"></ol>
+        <div class="actions">
+          <button id="reAdd" class="text-btn" type="button">+ Add exercise</button>
+          <button id="btnRoutineDefault" class="text-btn" type="button">Reset to PT list</button>
+        </div>
+        <details class="re-text">
+          <summary>Edit as text (copy / paste)</summary>
+          <p class="hint">One exercise per line: <code>length | position | exercise | options</code>, e.g. <code>40s | Quadruped | Bird dog | switch</code> or <code>2 | Supine | Hamstring PNF | contract 6, relax 4, extend 30, rest before 15</code>. Recorded exercises use the coach voice; new or renamed ones are read by the iPhone voice.</p>
+          <textarea id="f-routine" rows="10" spellcheck="false" autocapitalize="off" autocomplete="off"></textarea>
+        </details>
       </details>
     </div>
   </div>

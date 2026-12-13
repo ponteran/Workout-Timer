@@ -17,7 +17,7 @@
     tick: true,          // subtle clock tick every second
     useRoutine: true,    // follow the exercise list (one exercise per round)
     routineText: (window.Routine && Routine.DEFAULT_TEXT) || '',
-    rv: 9,               // settings revision (for migrations)
+    rv: 10,              // settings revision (for migrations)
     audioMode: 'exclusive', // 'exclusive' = media app (plays in silent mode) | 'mix' = plays over other apps' audio
     volume: 1,
   };
@@ -113,6 +113,15 @@
       s.routineText = s.routineText
         .replace(/^(\s*2\s*\|\s*Supine\s*\|\s*Hamstring PNF — BILATERAL 3 cycles\s*\|.*\brest before )14\s*$/m, '$115')
         .replace(/^(\s*\S+\s*\|\s*Prone\s*\|\s*Plank, alternating leg lift)\s*\|\s*switch\s*$/m, '$1');
+    }
+    if ((saved.rv || 1) < 10 && typeof s.routineText === 'string' && window.Routine &&
+        (textHash(s.routineText.trim()) === 44345413 ||
+         /pigeon|couch stretch|90-90|world'?s greatest|knee flexion gapping/i.test(s.routineText))) {
+      // rev 10: knee-safe PT v4 (orthopaedist, Dec 2026) removes pigeon, couch
+      // stretch, 90-90 switches, world's greatest stretch and towel gapping.
+      // The previous default, or any list still holding a removed exercise,
+      // moves to the new list.
+      s.routineText = Routine.DEFAULT_TEXT;
     }
     if (s.audioMode !== 'mix') s.audioMode = 'exclusive';
     s.rv = DEFAULTS.rv;
@@ -989,6 +998,7 @@
     f('audioMode').value = src.audioMode === 'mix' ? 'mix' : 'exclusive';
     f('useRoutine').checked = !!src.useRoutine;
     f('routine').value = src.routineText || '';
+    reFromText();
     updateSummary();
   }
 
@@ -1026,9 +1036,151 @@
     $('summary').innerHTML = `${text} — total <b>${fmt(totalSec)}</b>` + (s.prep ? ` incl. ${s.prep}s get-ready` : '');
   }
 
+  // ---- exercise list editor: one card per exercise, kept in sync with the
+  // text box (the text is what gets saved).
+  const reList = $('reList');
+  let reItems = [];
+  const esc = (t) => String(t == null ? '' : t).replace(/[&<>"]/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' })[c]);
+
+  function reFromText() {
+    reItems = Routine.parse(f('routine').value).map((ex) => ({
+      len: ex.sec ? ex.sec : ex.min,
+      unit: ex.sec ? 's' : 'min',
+      position: ex.position,
+      name: ex.name,
+      rest: ex.restBefore == null ? '' : String(ex.restBefore),
+      sw: !!(ex.split && ex.split.at == null && !(ex.steps && ex.steps.length)),
+      parts: Routine.partsText(ex),
+    }));
+    reRender();
+  }
+
+  // Card fields -> parse-shaped item -> text line (the parts box goes
+  // through the parser so a typo can't break the line).
+  function reToItem(r) {
+    const len = Math.max(r.unit === 's' ? 1 : 0.25, Number(r.len) || (r.unit === 's' ? 30 : 1));
+    const opt = Routine.parse(`1 | x | x | ${r.parts || ''}`)[0] || {};
+    const rest = String(r.rest).trim() === '' ? null : Math.min(3600, Math.max(0, Math.round(Number(r.rest)) || 0));
+    return {
+      min: r.unit === 's' ? 1 : Math.min(20, len),
+      sec: r.unit === 's' ? Math.min(3600, Math.round(len)) : 0,
+      position: r.position,
+      name: r.name,
+      steps: opt.steps || [],
+      split: opt.split || (r.sw ? { label: 'switch', at: null } : null),
+      restBefore: rest != null ? rest : (opt.restBefore != null ? opt.restBefore : null),
+    };
+  }
+
+  function reSync() {
+    f('routine').value = Routine.serialize(reItems.map(reToItem));
+    reNumber();
+    updateSummary();
+  }
+
+  function reNumber() {
+    const named = reItems.filter((r) => String(r.name).trim()).length;
+    $('reCount').textContent = `· ${named} exercises`;
+    reList.querySelectorAll('.re-item').forEach((li, i) => {
+      li.querySelector('.re-num').textContent = i + 1;
+      li.querySelector('[data-act=up]').disabled = i === 0;
+      li.querySelector('[data-act=down]').disabled = i === reItems.length - 1;
+    });
+    exAvailable().then((av) => reList.querySelectorAll('.re-item').forEach((li, i) => {
+      const r = reItems[i];
+      const v = li.querySelector('.re-voice');
+      if (!r || !v) return;
+      const rec = String(r.name).trim() && av.has(Routine.slug(Routine.spoken(r.name)));
+      v.textContent = rec ? 'recorded voice' : 'iPhone voice';
+      v.classList.toggle('rec', !!rec);
+    }));
+  }
+
+  function reRender() {
+    const posOpts = (cur) => {
+      const list = Routine.POSITIONS.slice();
+      if (cur && !list.some((p) => p.toLowerCase() === cur.toLowerCase())) list.push(cur);
+      return list.map((p) => `<option${p.toLowerCase() === String(cur).toLowerCase() ? ' selected' : ''}>${esc(p)}</option>`).join('');
+    };
+    reList.innerHTML = reItems.map((r) => `
+      <li class="re-item">
+        <div class="re-top">
+          <span class="re-num"></span>
+          <input class="re-name" data-k="name" type="text" value="${esc(r.name)}" placeholder="Exercise name" autocapitalize="sentences" autocomplete="off">
+          <button type="button" class="re-btn" data-act="up" aria-label="Move up">↑</button>
+          <button type="button" class="re-btn" data-act="down" aria-label="Move down">↓</button>
+          <button type="button" class="re-btn re-del" data-act="del" aria-label="Remove">✕</button>
+        </div>
+        <div class="re-fields">
+          <label class="re-f">Length
+            <span class="re-pair"><input data-k="len" type="number" inputmode="decimal" min="0" step="any" value="${esc(r.len)}">
+            <select data-k="unit"><option value="min"${r.unit === 'min' ? ' selected' : ''}>min</option><option value="s"${r.unit === 's' ? ' selected' : ''}>sec</option></select></span>
+          </label>
+          <label class="re-f">Position <select data-k="position">${posOpts(r.position)}</select></label>
+          <label class="re-f">Rest before <span class="re-pair"><input data-k="rest" type="number" inputmode="numeric" min="0" placeholder="auto" value="${esc(r.rest)}"> s</span></label>
+          <label class="re-f re-chk"><input data-k="sw" type="checkbox"${r.sw ? ' checked' : ''}> "Switch!" halfway</label>
+          <label class="re-f re-parts">Parts / cue <input data-k="parts" type="text" value="${esc(r.parts)}" placeholder="e.g. contract 6, relax 4, extend 30" autocapitalize="off" autocomplete="off"></label>
+          <span class="re-voice"></span>
+        </div>
+      </li>`).join('');
+    reNumber();
+  }
+
+  // Text/number fields update on 'input'; selects and checkboxes on
+  // 'change' only (some browsers fire both for them).
+  function reEdit(ev) {
+    const el = ev.target;
+    const li = el.closest('.re-item');
+    if (!li || !el.dataset.k) return;
+    const discrete = el.type === 'checkbox' || el.tagName === 'SELECT';
+    if (discrete !== (ev.type === 'change')) return;
+    const r = reItems[[...reList.children].indexOf(li)];
+    r[el.dataset.k] = el.type === 'checkbox' ? el.checked : el.value;
+    if (el.dataset.k === 'unit') {                 // keep the same duration
+      const n = Number(r.len) || 0;
+      const work = clampInt(f('work').value, LIMITS.work, S.work);
+      r.len = el.value === 's' ? Math.round(n * work) : Math.round((n / work) * 100) / 100;
+      li.querySelector('[data-k=len]').value = r.len;
+    }
+    reSync();
+  }
+  reList.addEventListener('input', reEdit);
+  reList.addEventListener('change', reEdit);
+  reList.addEventListener('click', (ev) => {
+    const b = ev.target.closest('[data-act]');
+    if (!b) return;
+    const i = [...reList.children].indexOf(b.closest('.re-item'));
+    const act = b.dataset.act;
+    if (act === 'del') {
+      const nm = String(reItems[i].name).trim();
+      if (nm && !window.confirm(`Remove "${nm}"?`)) return;
+      reItems.splice(i, 1);
+    } else {
+      const j = act === 'up' ? i - 1 : i + 1;
+      if (j < 0 || j >= reItems.length) return;
+      [reItems[i], reItems[j]] = [reItems[j], reItems[i]];
+    }
+    reRender();
+    reSync();
+  });
+  $('reAdd').addEventListener('click', () => {
+    const last = reItems[reItems.length - 1];
+    reItems.push({ len: 1, unit: 'min', position: last ? last.position : 'Standing', name: '', rest: '', sw: false, parts: '' });
+    reRender();
+    reSync();
+    const items = reList.querySelectorAll('.re-name');
+    const inp = items[items.length - 1];
+    inp.scrollIntoView({ block: 'center' });
+    inp.focus();
+  });
+  f('routine').addEventListener('input', reFromText);
+
   $('btnRoutineDefault').addEventListener('click', () => {
+    if (f('routine').value.trim() !== Routine.DEFAULT_TEXT.trim() &&
+        !window.confirm('Replace the list with the PT list (v4)?')) return;
     f('routine').value = Routine.DEFAULT_TEXT;
     f('useRoutine').checked = true;
+    reFromText();
     updateSummary();
   });
 
