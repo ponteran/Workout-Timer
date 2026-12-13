@@ -17,7 +17,7 @@
     tick: true,          // subtle clock tick every second
     useRoutine: true,    // follow the exercise list (one exercise per round)
     routineText: (window.Routine && Routine.DEFAULT_TEXT) || '',
-    rv: 10,              // settings revision (for migrations)
+    rv: 11,              // settings revision (for migrations)
     audioMode: 'exclusive', // 'exclusive' = media app (plays in silent mode) | 'mix' = plays over other apps' audio
     volume: 1,
   };
@@ -122,6 +122,13 @@
       // The previous default, or any list still holding a removed exercise,
       // moves to the new list.
       s.routineText = Routine.DEFAULT_TEXT;
+    }
+    if ((saved.rv || 1) < 11 && typeof s.routineText === 'string') {
+      // rev 11: PT v4.1 — 15 s (was 10) before the hip-flexor stretch LEFT,
+      // the first standing exercise: a staged stand-up for low blood pressure
+      // on standing. Only that rest changes; edited lists keep everything else.
+      s.routineText = s.routineText
+        .replace(/^(\s*\S+\s*\|\s*Standing\s*\|\s*Hip-flexor stretch, back leg straight LEFT\s*\|.*\brest before )10\s*$/m, '$115');
     }
     if (s.audioMode !== 'mix') s.audioMode = 'exclusive';
     s.rv = DEFAULTS.rv;
@@ -1177,7 +1184,7 @@
 
   $('btnRoutineDefault').addEventListener('click', () => {
     if (f('routine').value.trim() !== Routine.DEFAULT_TEXT.trim() &&
-        !window.confirm('Replace the list with the PT list (v4)?')) return;
+        !window.confirm('Replace the list with the PT list (v4.1)?')) return;
     f('routine').value = Routine.DEFAULT_TEXT;
     f('useRoutine').checked = true;
     reFromText();

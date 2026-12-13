@@ -2,7 +2,7 @@
 
 Exported from the Workout Timer app (repo `ponteran/Workout-Timer`, file `routine.js` → `DEFAULT_TEXT`), for review.
 
-**Version: Morning PT v4 (knee-safe), from Mon 14 Dec 2026.** Orthopaedist's rule (12 Dec 2026): no deep knee bend under load, no twisting on a bent knee. Items 5–25 of the v4 list run in the timer; the banded TKEs (items 1–4) are done before it.
+**Version: Morning PT v4.1 (knee-safe), from Mon 14 Dec 2026.** Orthopaedist's rule (12 Dec 2026): no deep knee bend under load, no twisting on a bent knee. v4.1 adds a 15 s staged stand-up before the first standing exercise. Items 5–25 of the v4 list run in the timer; the banded TKEs (items 1–4) are done before it.
 
 ## Summary
 
@@ -10,9 +10,9 @@ Exported from the Workout Timer app (repo `ponteran/Workout-Timer`, file `routin
 |---|---|
 | Exercises | 28 |
 | Total work time | 25:20 |
-| Total rest/transition time | 02:45 (27 rests) |
+| Total rest/transition time | 02:50 (27 rests) |
 | Get-ready before exercise 1 | 5 s |
-| **Total session length** | **28:10** |
+| **Total session length** | **28:15** |
 
 ## Timing rules (app settings)
 
@@ -58,14 +58,14 @@ Times are measured from pressing Start.
 | 18 | 18:50 | 19:30 | 40 s | 5 s | Quadruped | Cat-cow | — |
 | 19 | 19:40 | 20:10 | 30 s | 10 s (custom, position change) | Side-lying | Thoracic open book LEFT | — |
 | 20 | 20:15 | 20:45 | 30 s | 5 s | Side-lying | Thoracic open book RIGHT | — |
-| 21 | 20:55 | 21:40 | 45 s | 10 s (custom, position change) | Standing | Hip-flexor stretch, back leg straight LEFT | — |
-| 22 | 21:45 | 22:30 | 45 s | 5 s | Standing | Hip-flexor stretch, back leg straight RIGHT | — |
-| 23 | 22:35 | 23:05 | 30 s | 5 s | Standing | Hip circles LEFT | — |
-| 24 | 23:10 | 23:40 | 30 s | 5 s | Standing | Hip circles RIGHT | — |
-| 25 | 23:55 | 24:55 | 60 s | 15 s (custom) | Standing | Foam stance, eyes open RIGHT | — |
-| 26 | 25:00 | 26:00 | 60 s | 5 s | Standing | Foam stance, eyes open LEFT | — |
-| 27 | 26:05 | 27:05 | 60 s | 5 s | Standing | Stance eyes closed RIGHT | — |
-| 28 | 27:10 | 28:10 | 60 s | 5 s | Standing | Stance eyes closed LEFT | — |
+| 21 | 21:00 | 21:45 | 45 s | **15 s (custom, staged stand-up)** | Standing | Hip-flexor stretch, back leg straight LEFT | — |
+| 22 | 21:50 | 22:35 | 45 s | 5 s | Standing | Hip-flexor stretch, back leg straight RIGHT | — |
+| 23 | 22:40 | 23:10 | 30 s | 5 s | Standing | Hip circles LEFT | — |
+| 24 | 23:15 | 23:45 | 30 s | 5 s | Standing | Hip circles RIGHT | — |
+| 25 | 24:00 | 25:00 | 60 s | 15 s (custom) | Standing | Foam stance, eyes open RIGHT | — |
+| 26 | 25:05 | 26:05 | 60 s | 5 s | Standing | Foam stance, eyes open LEFT | — |
+| 27 | 26:10 | 27:10 | 60 s | 5 s | Standing | Stance eyes closed RIGHT | — |
+| 28 | 27:15 | 28:15 | 60 s | 5 s | Standing | Stance eyes closed LEFT | — |
 
 ## Raw configuration (as entered in the app)
 
@@ -92,7 +92,7 @@ Format: `length | position | exercise | options`. Options: `contract 6, relax 4,
 40s | Quadruped | Cat-cow
 30s | Side-lying | Thoracic open book LEFT | rest before 10
 30s | Side-lying | Thoracic open book RIGHT
-45s | Standing | Hip-flexor stretch, back leg straight LEFT | rest before 10
+45s | Standing | Hip-flexor stretch, back leg straight LEFT | rest before 15
 45s | Standing | Hip-flexor stretch, back leg straight RIGHT
 30s | Standing | Hip circles LEFT
 30s | Standing | Hip circles RIGHT
@@ -101,6 +101,17 @@ Format: `length | position | exercise | options`. Options: `contract 6, relax 4,
 1 | Standing | Stance eyes closed RIGHT
 1 | Standing | Stance eyes closed LEFT
 ```
+
+## Changes in v4.1 (13 Dec 2026)
+
+| Change | In the timer | Why |
+|---|---|---|
+| Rest before Hip-flexor stretch LEFT | 15 s (was 10 s); session 28:15 | Staged stand-up from side-lying to standing: sit up, pause, rise holding the counter. Low blood pressure in the first seconds after standing |
+| Side plank L/R | No timer change. Form: top leg down, top foot planted in front of the bottom foot | Less inward bending load on the bottom knee |
+| Glute stretch L/R | No timer change. Form: knee bent at ~90°, not fully folded; hands behind the thigh | Knee screen: no deep knee bend |
+| TKEs (outside the timer) | Cue "kneecap over the 2nd toe"; "push inner knees down" only for the lying/seated knee drills | Keeps the standing knee from drifting inward |
+
+Saved lists are migrated by settings rev 11, which changes only that one rest; any other edits to a saved list are kept.
 
 ## Changes in v4 (knee-safe, from 14 Dec 2026)
 
@@ -112,7 +123,7 @@ Format: `length | position | exercise | options`. Options: `contract 6, relax 4,
 | Pigeon R + L | Glute stretch, knee to opposite shoulder L + R, 45 s each, after the hamstring PNF | Deep bend + twist — named by the doctor |
 | Couch stretch R + L | Hip-flexor stretch, back leg straight L + R, 45 s each, standing | Deep bend under body weight — named by the doctor |
 | Bird dog 60 s | Bird dog 40 s (5 per side), "Switch!" halfway | v4 dose |
-| 15 s before Couch stretch R | 10 s before Hip-flexor stretch L; new 10 s before Open book L (getting onto the side); 15 s before Foam stance R kept | v4 transitions |
+| 15 s before Couch stretch R | 10 s before Hip-flexor stretch L (15 s from v4.1); new 10 s before Open book L (getting onto the side); 15 s before Foam stance R kept | v4 transitions |
 
 The Kneeling position is no longer used. Order of the unchanged items (including the side-lying and standing left/right order) is as before.
 
@@ -131,6 +142,8 @@ The Kneeling position is no longer used. Order of the unchanged items (including
 
 | Exercise | Seen on video | Do instead |
 |---|---|---|
+| Side plank L/R (v4.1) | — | Top leg down, top foot planted in front of the bottom foot (staggered) |
+| Glute stretch L/R (v4.1) | — | Knee at ~90°, hands behind the thigh, nothing felt at the knee |
 | Glute bridge L/R | Hips barely off the mat and sinking over the minute | Reps: drive up until knee–hip–shoulder line up, 2 s hold, lower (~10–12 per minute). Bend the free knee if it stops you reaching that line |
 | Plank, alternating leg lift | Hips piked throughout | Glutes tight, hips level with shoulders. Alternate legs, ~2 s per lift. Lower lifts or knees down if form fails |
 | Bird dog | ~1.2–1.5 s per rep, kicking | 5 per side with a 2 s hold at full extension (40 s in v4); towel under the knees |

@@ -13,8 +13,10 @@
   //   "rest before 10"       rest before this exercise (overrides the default)
   //   "switch"               say "Switch!" halfway (change sides)
   //   "stretch at 30"        say "Stretch!" 30 s into the exercise
-  // Morning PT v4 (knee-safe, from 14 Dec 2026): no deep knee bend under
+  // Morning PT v4.1 (knee-safe, from 14 Dec 2026): no deep knee bend under
   // load and no twisting on a bent knee. TKEs are done before the timer.
+  // v4.1: 15 s staged stand-up (sit up, rise holding the counter) before the
+  // first standing exercise, for low blood pressure on standing.
   const DEFAULT_TEXT = [
     '1 | Supine | Knee extension, roller under knees',
     '1 | Supine | Heel slides, alternating',
@@ -36,7 +38,7 @@
     '40s | Quadruped | Cat-cow',
     '30s | Side-lying | Thoracic open book LEFT | rest before 10',
     '30s | Side-lying | Thoracic open book RIGHT',
-    '45s | Standing | Hip-flexor stretch, back leg straight LEFT | rest before 10',
+    '45s | Standing | Hip-flexor stretch, back leg straight LEFT | rest before 15',
     '45s | Standing | Hip-flexor stretch, back leg straight RIGHT',
     '30s | Standing | Hip circles LEFT',
     '30s | Standing | Hip circles RIGHT',
