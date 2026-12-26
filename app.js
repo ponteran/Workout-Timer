@@ -17,7 +17,7 @@
     tick: true,          // subtle clock tick every second
     useRoutine: true,    // follow the exercise list (one exercise per round)
     routineText: (window.Routine && Routine.DEFAULT_TEXT) || '',
-    rv: 11,              // settings revision (for migrations)
+    rv: 12,              // settings revision (for migrations)
     audioMode: 'exclusive', // 'exclusive' = media app (plays in silent mode) | 'mix' = plays over other apps' audio
     volume: 1,
   };
@@ -129,6 +129,16 @@
       // on standing. Only that rest changes; edited lists keep everything else.
       s.routineText = s.routineText
         .replace(/^(\s*\S+\s*\|\s*Standing\s*\|\s*Hip-flexor stretch, back leg straight LEFT\s*\|.*\brest before )10\s*$/m, '$115');
+    }
+    if ((saved.rv || 1) < 12 && typeof s.routineText === 'string' && window.Routine) {
+      // rev 12: PT v5 — supine roller knee extension out, 30 s (was 15) for the
+      // staged stand-up. The untouched v4.1 default moves to the new list; an
+      // edited list keeps its own order and gets only these two changes.
+      s.routineText = textHash(s.routineText.trim()) === 2434888318
+        ? Routine.DEFAULT_TEXT
+        : s.routineText
+          .replace(/^\s*\S+\s*\|\s*Supine\s*\|\s*Knee extension, roller under (BOTH )?knees\s*(\r?\n|$)/m, '')
+          .replace(/^(\s*\S+\s*\|\s*Standing\s*\|\s*Hip-flexor stretch, back leg straight LEFT\s*\|.*\brest before )15\s*$/m, '$130');
     }
     if (s.audioMode !== 'mix') s.audioMode = 'exclusive';
     s.rv = DEFAULTS.rv;
@@ -1184,7 +1194,7 @@
 
   $('btnRoutineDefault').addEventListener('click', () => {
     if (f('routine').value.trim() !== Routine.DEFAULT_TEXT.trim() &&
-        !window.confirm('Replace the list with the PT list (v4.1)?')) return;
+        !window.confirm('Replace the list with the PT list (v5)?')) return;
     f('routine').value = Routine.DEFAULT_TEXT;
     f('useRoutine').checked = true;
     reFromText();
