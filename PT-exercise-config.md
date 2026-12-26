@@ -2,17 +2,17 @@
 
 Exported from the Workout Timer app (repo `ponteran/Workout-Timer`, file `routine.js` → `DEFAULT_TEXT`), for review.
 
-**Version: Morning PT v4.1 (knee-safe), from Mon 14 Dec 2026.** Orthopaedist's rule (12 Dec 2026): no deep knee bend under load, no twisting on a bent knee. v4.1 adds a 15 s staged stand-up before the first standing exercise. Items 5–25 of the v4 list run in the timer; the banded TKEs (items 1–4) are done before it.
+**Version: Morning PT v5 (knee-safe), from Mon 28 Dec 2026.** Orthopaedist's rule (12 Dec 2026): no deep knee bend under load, no twisting on a bent knee. Floor work comes first. The banded TKEs are done **after** the timer ends.
 
 ## Summary
 
 | Item | Value |
 |---|---|
-| Exercises | 28 |
-| Total work time | 25:20 |
-| Total rest/transition time | 02:50 (27 rests) |
+| Exercises | 27 |
+| Total work time | 24:20 |
+| Total rest/transition time | 03:00 (26 rests) |
 | Get-ready before exercise 1 | 5 s |
-| **Total session length** | **28:15** |
+| **Total session length** | **27:25** |
 
 ## Timing rules (app settings)
 
@@ -38,49 +38,49 @@ Times are measured from pressing Start.
 
 | # | Start | End | Work | Rest before | Position | Exercise | Within-exercise cues |
 |---|---|---|---|---|---|---|---|
-| 1 | 00:05 | 01:05 | 60 s | 5 s (get ready) | Supine | Knee extension, roller under knees | — |
-| 2 | 01:10 | 02:10 | 60 s | 5 s | Supine | Heel slides, alternating | — |
+| 1 | 00:05 | 01:05 | 60 s | 5 s (get ready) | Seated | End-range knee ext., roller under BOTH heels | — |
+| 2 | 01:10 | 02:10 | 60 s | 5 s (position change) | Supine | Heel slides, alternating | — |
 | 3 | 02:25 | 04:25 | 120 s | 15 s (custom) | Supine | Hamstring PNF — BILATERAL 3 cycles | 3 × (contract 6 s + relax 4 s + extend 30 s); cue at each part |
 | 4 | 04:30 | 05:15 | 45 s | 5 s | Supine | Glute stretch, knee to opposite shoulder LEFT | — |
 | 5 | 05:20 | 06:05 | 45 s | 5 s | Supine | Glute stretch, knee to opposite shoulder RIGHT | — |
 | 6 | 06:10 | 07:10 | 60 s | 5 s | Supine | Hollow body hold | — |
-| 7 | 07:15 | 08:15 | 60 s | 5 s (position change) | Seated | End-range knee ext., roller under BOTH heels | — |
-| 8 | 08:20 | 09:20 | 60 s | 5 s (position change) | Supine | Glute bridge LEFT | — |
-| 9 | 09:25 | 10:25 | 60 s | 5 s | Supine | Glute bridge RIGHT | — |
-| 10 | 10:30 | 11:30 | 60 s | 5 s (position change) | Side-lying | SLR lateral LEFT | — |
-| 11 | 11:35 | 12:35 | 60 s | 5 s | Side-lying | Side plank RIGHT | — |
-| 12 | 12:40 | 13:40 | 60 s | 5 s | Side-lying | SLR lateral RIGHT | — |
-| 13 | 13:45 | 14:45 | 60 s | 5 s | Side-lying | Side plank LEFT | — |
-| 14 | 14:50 | 15:50 | 60 s | 5 s (position change) | Prone | SLR prone LEFT | — |
-| 15 | 15:55 | 16:55 | 60 s | 5 s | Prone | SLR prone RIGHT | — |
-| 16 | 17:00 | 18:00 | 60 s | 5 s | Prone | Plank, alternating leg lift | — |
-| 17 | 18:05 | 18:45 | 40 s | 5 s (position change) | Quadruped | Bird dog | "Switch!" at 20 s (20 s + 20 s) |
-| 18 | 18:50 | 19:30 | 40 s | 5 s | Quadruped | Cat-cow | — |
-| 19 | 19:40 | 20:10 | 30 s | 10 s (custom, position change) | Side-lying | Thoracic open book LEFT | — |
-| 20 | 20:15 | 20:45 | 30 s | 5 s | Side-lying | Thoracic open book RIGHT | — |
-| 21 | 21:00 | 21:45 | 45 s | **15 s (custom, staged stand-up)** | Standing | Hip-flexor stretch, back leg straight LEFT | — |
-| 22 | 21:50 | 22:35 | 45 s | 5 s | Standing | Hip-flexor stretch, back leg straight RIGHT | — |
-| 23 | 22:40 | 23:10 | 30 s | 5 s | Standing | Hip circles LEFT | — |
-| 24 | 23:15 | 23:45 | 30 s | 5 s | Standing | Hip circles RIGHT | — |
-| 25 | 24:00 | 25:00 | 60 s | 15 s (custom) | Standing | Foam stance, eyes open RIGHT | — |
-| 26 | 25:05 | 26:05 | 60 s | 5 s | Standing | Foam stance, eyes open LEFT | — |
-| 27 | 26:10 | 27:10 | 60 s | 5 s | Standing | Stance eyes closed RIGHT | — |
-| 28 | 27:15 | 28:15 | 60 s | 5 s | Standing | Stance eyes closed LEFT | — |
+| 7 | 07:15 | 08:15 | 60 s | 5 s | Supine | Glute bridge LEFT | — |
+| 8 | 08:20 | 09:20 | 60 s | 5 s | Supine | Glute bridge RIGHT | — |
+| 9 | 09:25 | 09:55 | 30 s | 5 s (position change) | Side-lying | Thoracic open book RIGHT | — |
+| 10 | 10:05 | 10:35 | 30 s | 10 s (custom) | Side-lying | Thoracic open book LEFT | — |
+| 11 | 10:40 | 11:40 | 60 s | 5 s | Side-lying | SLR lateral LEFT | — |
+| 12 | 11:45 | 12:45 | 60 s | 5 s | Side-lying | Side plank RIGHT | — |
+| 13 | 12:50 | 13:50 | 60 s | 5 s | Side-lying | SLR lateral RIGHT | — |
+| 14 | 13:55 | 14:55 | 60 s | 5 s | Side-lying | Side plank LEFT | — |
+| 15 | 15:00 | 16:00 | 60 s | 5 s (position change) | Prone | SLR prone LEFT | — |
+| 16 | 16:05 | 17:05 | 60 s | 5 s | Prone | SLR prone RIGHT | — |
+| 17 | 17:10 | 18:10 | 60 s | 5 s | Prone | Plank, alternating leg lift | — |
+| 18 | 18:15 | 18:55 | 40 s | 5 s (position change) | Quadruped | Bird dog | "Switch!" at 20 s (20 s + 20 s) |
+| 19 | 19:00 | 19:40 | 40 s | 5 s | Quadruped | Cat-cow | — |
+| 20 | 20:10 | 20:55 | 45 s | **30 s (custom, staged stand-up)** | Standing | Hip-flexor stretch, back leg straight LEFT | — |
+| 21 | 21:00 | 21:45 | 45 s | 5 s | Standing | Hip-flexor stretch, back leg straight RIGHT | — |
+| 22 | 21:50 | 22:20 | 30 s | 5 s | Standing | Hip circles LEFT | — |
+| 23 | 22:25 | 22:55 | 30 s | 5 s | Standing | Hip circles RIGHT | — |
+| 24 | 23:10 | 24:10 | 60 s | 15 s (custom) | Standing | Foam stance, eyes open RIGHT | — |
+| 25 | 24:15 | 25:15 | 60 s | 5 s | Standing | Foam stance, eyes open LEFT | — |
+| 26 | 25:20 | 26:20 | 60 s | 5 s | Standing | Stance eyes closed RIGHT | — |
+| 27 | 26:25 | 27:25 | 60 s | 5 s | Standing | Stance eyes closed LEFT | — |
 
 ## Raw configuration (as entered in the app)
 
 Format: `length | position | exercise | options`. Options: `contract 6, relax 4, extend 30` = repeating timed parts; `switch` = "Switch!" halfway; `<word> at N` = say that word N s in; `rest before N` = custom rest before this exercise.
 
 ```
-1 | Supine | Knee extension, roller under knees
+1 | Seated | End-range knee ext., roller under BOTH heels
 1 | Supine | Heel slides, alternating
 2 | Supine | Hamstring PNF — BILATERAL 3 cycles | contract 6, relax 4, extend 30, rest before 15
 45s | Supine | Glute stretch, knee to opposite shoulder LEFT
 45s | Supine | Glute stretch, knee to opposite shoulder RIGHT
 1 | Supine | Hollow body hold
-1 | Seated | End-range knee ext., roller under BOTH heels
 1 | Supine | Glute bridge LEFT
 1 | Supine | Glute bridge RIGHT
+30s | Side-lying | Thoracic open book RIGHT
+30s | Side-lying | Thoracic open book LEFT | rest before 10
 1 | Side-lying | SLR lateral LEFT
 1 | Side-lying | Side plank RIGHT
 1 | Side-lying | SLR lateral RIGHT
@@ -90,9 +90,7 @@ Format: `length | position | exercise | options`. Options: `contract 6, relax 4,
 1 | Prone | Plank, alternating leg lift
 40s | Quadruped | Bird dog | switch
 40s | Quadruped | Cat-cow
-30s | Side-lying | Thoracic open book LEFT | rest before 10
-30s | Side-lying | Thoracic open book RIGHT
-45s | Standing | Hip-flexor stretch, back leg straight LEFT | rest before 15
+45s | Standing | Hip-flexor stretch, back leg straight LEFT | rest before 30
 45s | Standing | Hip-flexor stretch, back leg straight RIGHT
 30s | Standing | Hip circles LEFT
 30s | Standing | Hip circles RIGHT
@@ -101,6 +99,20 @@ Format: `length | position | exercise | options`. Options: `contract 6, relax 4,
 1 | Standing | Stance eyes closed RIGHT
 1 | Standing | Stance eyes closed LEFT
 ```
+
+## Changes in v5 (from 28 Dec 2026)
+
+| Change | In the timer | Why |
+|---|---|---|
+| Knee extension, roller under knees | Removed | Covered by the end-range knee extension and the TKEs |
+| End-range knee extension | Moved to #1 | Order set on the phone |
+| Thoracic open book R + L | Moved before the side-lying block, RIGHT first | Order set on the phone: all side-lying work is together |
+| Rest before Hip-flexor stretch LEFT | 30 s (was 15 s) | Staged stand-up for low blood pressure on standing: come up from all fours, pause, stand holding the counter, wait until the head is clear |
+| Hollow body hold | Kept | Dead bug was proposed instead, but it makes the lower back clack |
+| SLR prone L/R | Kept, with a lower lift | Straight-hip glute work that the bridges and bird dog don't fully cover |
+| TKEs (outside the timer) | After the timer, not before | No long standing block straight out of bed |
+
+Settings rev 12 updates the saved list: an edited list keeps its own order and gets only the removal and the 30 s rest.
 
 ## Changes in v4.1 (13 Dec 2026)
 
@@ -142,6 +154,8 @@ The Kneeling position is no longer used. Order of the unchanged items (including
 
 | Exercise | Seen on video | Do instead |
 |---|---|---|
+| SLR prone L/R (v5) | — | Thin pillow under the abdomen, both hip bones down. Lift only 10–15 cm, 2 s hold, lower slowly. Stop if it is felt in the lower back instead of the glute |
+| Hollow body hold (v5) | — | Lower back pressed flat, head and shoulders only slightly up, keep breathing. Raise the legs if the back arches |
 | Side plank L/R (v4.1) | — | Top leg down, top foot planted in front of the bottom foot (staggered) |
 | Glute stretch L/R (v4.1) | — | Knee at ~90°, hands behind the thigh, nothing felt at the knee |
 | Glute bridge L/R | Hips barely off the mat and sinking over the minute | Reps: drive up until knee–hip–shoulder line up, 2 s hold, lower (~10–12 per minute). Bend the free knee if it stops you reaching that line |

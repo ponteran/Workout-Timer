@@ -13,20 +13,22 @@
   //   "rest before 10"       rest before this exercise (overrides the default)
   //   "switch"               say "Switch!" halfway (change sides)
   //   "stretch at 30"        say "Stretch!" 30 s into the exercise
-  // Morning PT v4.1 (knee-safe, from 14 Dec 2026): no deep knee bend under
-  // load and no twisting on a bent knee. TKEs are done before the timer.
-  // v4.1: 15 s staged stand-up (sit up, rise holding the counter) before the
-  // first standing exercise, for low blood pressure on standing.
+  // Morning PT v5 (knee-safe, from 28 Dec 2026): no deep knee bend under load
+  // and no twisting on a bent knee. Floor work first; the banded TKEs come
+  // AFTER the timer. 30 s staged stand-up before the first standing exercise,
+  // for low blood pressure on standing. No dead bug (it makes the lower back
+  // clack): hollow body hold stays.
   const DEFAULT_TEXT = [
-    '1 | Supine | Knee extension, roller under knees',
+    '1 | Seated | End-range knee ext., roller under BOTH heels',
     '1 | Supine | Heel slides, alternating',
     '2 | Supine | Hamstring PNF — BILATERAL 3 cycles | contract 6, relax 4, extend 30, rest before 15',
     '45s | Supine | Glute stretch, knee to opposite shoulder LEFT',
     '45s | Supine | Glute stretch, knee to opposite shoulder RIGHT',
     '1 | Supine | Hollow body hold',
-    '1 | Seated | End-range knee ext., roller under BOTH heels',
     '1 | Supine | Glute bridge LEFT',
     '1 | Supine | Glute bridge RIGHT',
+    '30s | Side-lying | Thoracic open book RIGHT',
+    '30s | Side-lying | Thoracic open book LEFT | rest before 10',
     '1 | Side-lying | SLR lateral LEFT',
     '1 | Side-lying | Side plank RIGHT',
     '1 | Side-lying | SLR lateral RIGHT',
@@ -36,9 +38,7 @@
     '1 | Prone | Plank, alternating leg lift',
     '40s | Quadruped | Bird dog | switch',
     '40s | Quadruped | Cat-cow',
-    '30s | Side-lying | Thoracic open book LEFT | rest before 10',
-    '30s | Side-lying | Thoracic open book RIGHT',
-    '45s | Standing | Hip-flexor stretch, back leg straight LEFT | rest before 15',
+    '45s | Standing | Hip-flexor stretch, back leg straight LEFT | rest before 30',
     '45s | Standing | Hip-flexor stretch, back leg straight RIGHT',
     '30s | Standing | Hip circles LEFT',
     '30s | Standing | Hip circles RIGHT',

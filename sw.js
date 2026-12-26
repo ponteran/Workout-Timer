@@ -1,6 +1,6 @@
 // Offline support: network first (so updates arrive immediately), cache as
 // fallback when offline.
-const CACHE = 'workout-timer-v15';
+const CACHE = 'workout-timer-v16';
 const ASSETS = [
   './',
   './index.html',
